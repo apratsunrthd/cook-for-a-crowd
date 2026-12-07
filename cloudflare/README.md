@@ -42,3 +42,10 @@ Change the password later by re-running `secret put SITE_PASSWORD`.
   because Docker Hub rate-limits anonymous pulls from shared machines.
 - Roll back a bad edit by copying an object from `snapshots/hourly/` over
   `snapshots/latest.sqlite` and restarting the container.
+- **Don't edit data while a deploy is rolling out.** For a few minutes a
+  redeploy starts the new container while the old one is still serving. The
+  new one restores from the latest backup at *its* start, so any edit made
+  after that point on the old one is not in the new one's copy (seen once:
+  two edits made mid-rollout were lost). Deploy when nobody is editing, and
+  check `GET /accounts/<id>/containers/applications` shows
+  `active_rollout_id: null` before making changes.
