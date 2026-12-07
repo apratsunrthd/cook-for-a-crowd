@@ -13,7 +13,6 @@
     {
       "class_name": "CookContainer",
       "image": "./Dockerfile",
-      "image_build_context": "..",
       // One instance only: the app is a single-writer SQLite database.
       "max_instances": 1,
       "instance_type": "basic"
