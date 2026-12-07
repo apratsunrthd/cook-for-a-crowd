@@ -7,10 +7,7 @@ import { DEFAULT_DRINK_SERVING_OZ, DRINK_PACKAGE_PRESETS, drinkUnitsNeeded, spli
 import type { SuggestedDrink } from "@/lib/drinksAI";
 import type { DrinkInput } from "@/lib/repo/drinks";
 import type { EventDrink } from "@/lib/types";
-
-function pluralize(n: number, word: string): string {
-  return `${n} ${word}${n === 1 ? "" : "s"}`;
-}
+import { pluralize } from "@/lib/unitFormat";
 
 /**
  * Plans drinks for an event separately from food recipes -- teas and
