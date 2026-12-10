@@ -10,12 +10,9 @@ import {
 import { formatShoppingListItem } from "@/lib/shoppingList";
 import type { PurchaseSuggestion } from "@/lib/shoppingPurchaseAI";
 import type { ShoppingListItem } from "@/lib/types";
+import { pluralize } from "@/lib/unitFormat";
 
 const AS_LISTED = "";
-
-function pluralize(n: number, word: string): string {
-  return `${n} ${word}${n === 1 ? "" : "s"}`;
-}
 
 // Buying in bulk (a #10 can instead of a consumer-size one) is a per-trip
 // choice, not something worth writing to the recipe or the event -- but it

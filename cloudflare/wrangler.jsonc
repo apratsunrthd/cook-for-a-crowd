@@ -1,0 +1,35 @@
+{
+  // Worker in front of the Cook for a Crowd container: a password page,
+  // plus SQLite snapshot storage in R2 (the container's own disk is wiped
+  // whenever it restarts). Secrets (SITE_PASSWORD, COOKIE_SECRET,
+  // INTERNAL_TOKEN) are set with `wrangler secret put`, never committed.
+  "name": "cook-for-a-crowd",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-09-01",
+  // Custom domain (DNS + certificate are created automatically). The
+  // workers.dev address keeps working too, and WORKER_ORIGIN below stays on
+  // it -- the container's backups go there, independent of the public name.
+  // MUST stay true: the container reaches its backup endpoint (/__snapshot)
+  // through the workers.dev address in WORKER_ORIGIN. Wrangler switches
+  // workers.dev OFF by default whenever `routes` is present.
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [{ "pattern": "cook-for-a-crowd.bradlumley.com", "custom_domain": true }],
+  "vars": {
+    "WORKER_ORIGIN": "https://cook-for-a-crowd.apratsunrthd.workers.dev"
+  },
+  "containers": [
+    {
+      "class_name": "CookContainer",
+      "image": "./Dockerfile",
+      // One instance only: the app is a single-writer SQLite database.
+      "max_instances": 1,
+      "instance_type": "basic"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "COOK_CONTAINER", "class_name": "CookContainer" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CookContainer"] }],
+  "r2_buckets": [{ "binding": "SNAPSHOTS", "bucket_name": "cook-for-a-crowd-data" }]
+}

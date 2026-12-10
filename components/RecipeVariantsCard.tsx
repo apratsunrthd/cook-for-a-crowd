@@ -19,15 +19,12 @@ import {
 import { batchesNeeded, formatScaledIngredient, scaleIngredients } from "@/lib/scale";
 import { estimatePortionCups, estimatePortionOz, formatPortionCups, formatPortionOz } from "@/lib/servingSize";
 import type { ParsedIngredient, RecipeVariant, ScaledIngredient } from "@/lib/types";
+import { pluralize } from "@/lib/unitFormat";
 
 export interface VariantWithIngredients {
   variant: RecipeVariant;
   ingredients: ScaledIngredient[] | null;
   error: string | null;
-}
-
-function pluralize(n: number, word: string): string {
-  return `${n} ${word}${n === 1 ? "" : "s"}`;
 }
 
 // formatPanSize already spells out "qt pot" for a pot -- strip that so

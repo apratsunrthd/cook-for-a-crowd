@@ -6,10 +6,7 @@ import { createSupplyAction, deleteSupplyAction, updateSupplyAction } from "@/li
 import { SUPPLY_PRESETS, suppliesNeeded, type SupplyPreset } from "@/lib/supplies";
 import type { SupplyInput } from "@/lib/repo/supplies";
 import type { EventSupply } from "@/lib/types";
-
-function pluralize(n: number, word: string): string {
-  return `${n} ${word}${n === 1 ? "" : "s"}`;
-}
+import { pluralize } from "@/lib/unitFormat";
 
 /**
  * Plates, napkins, utensils, ice -- simple per-person multipliers with no

@@ -9,10 +9,7 @@ import { listDrinksForEvent } from "@/lib/repo/drinks";
 import { listPurchasedItemsForEvent } from "@/lib/repo/purchasedItems";
 import { listSuppliesForEvent } from "@/lib/repo/supplies";
 import { suppliesNeeded } from "@/lib/supplies";
-
-function pluralize(n: number, word: string): string {
-  return `${n} ${word}${n === 1 ? "" : "s"}`;
-}
+import { pluralize } from "@/lib/unitFormat";
 
 export default async function ShoppingListPrintPage({
   params,

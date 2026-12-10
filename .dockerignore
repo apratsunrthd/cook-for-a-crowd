@@ -21,3 +21,9 @@ next-env.d.ts
 npm-debug.log*
 
 .DS_Store
+
+# Cloudflare Worker project (built separately; only cf-sidecar.mjs is copied in)
+cloudflare/node_modules
+cloudflare/.wrangler
+court-of-honor-*
+cloudflare/build
