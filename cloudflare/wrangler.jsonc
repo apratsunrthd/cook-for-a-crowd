@@ -6,6 +6,15 @@
   "name": "cook-for-a-crowd",
   "main": "src/index.ts",
   "compatibility_date": "2025-09-01",
+  // Custom domain (DNS + certificate are created automatically). The
+  // workers.dev address keeps working too, and WORKER_ORIGIN below stays on
+  // it -- the container's backups go there, independent of the public name.
+  // MUST stay true: the container reaches its backup endpoint (/__snapshot)
+  // through the workers.dev address in WORKER_ORIGIN. Wrangler switches
+  // workers.dev OFF by default whenever `routes` is present.
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [{ "pattern": "cook-for-a-crowd.bradlumley.com", "custom_domain": true }],
   "vars": {
     "WORKER_ORIGIN": "https://cook-for-a-crowd.apratsunrthd.workers.dev"
   },

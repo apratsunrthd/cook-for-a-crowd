@@ -49,3 +49,11 @@ Change the password later by re-running `secret put SITE_PASSWORD`.
   two edits made mid-rollout were lost). Deploy when nobody is editing, and
   check `GET /accounts/<id>/containers/applications` shows
   `active_rollout_id: null` before making changes.
+- **Addresses:** the app is served at `cook-for-a-crowd.bradlumley.com`
+  (custom domain) and `cook-for-a-crowd.apratsunrthd.workers.dev`. Keep
+  `"workers_dev": true` in `wrangler.jsonc`: wrangler turns workers.dev off
+  whenever `routes` is set, and the container's backup/restore calls go to
+  the workers.dev address in `WORKER_ORIGIN`. Worker-only changes can be
+  deployed without touching the container (and its rollout caveat above) via
+  `npx wrangler deploy --containers-rollout=none`.
+
